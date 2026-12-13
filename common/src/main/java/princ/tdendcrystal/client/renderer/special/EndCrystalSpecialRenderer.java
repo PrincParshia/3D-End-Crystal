@@ -4,6 +4,7 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
 import com.mojang.serialization.MapCodec;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.model.geom.ModelLayers;
 import net.minecraft.client.model.object.crystal.EndCrystalModel;
 import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.entity.state.EndCrystalRenderState;
@@ -15,8 +16,6 @@ import org.joml.Quaternionf;
 import org.joml.Vector3fc;
 
 import java.util.function.Consumer;
-
-import static princ.tdendcrystal.client.Constants.ModelLayers.END_CRYSTAL;
 
 public class EndCrystalSpecialRenderer implements SpecialModelRenderer<EndCrystalRenderState> {
     private static final Identifier TEXTURE = Identifier.withDefaultNamespace("textures/entity/end_crystal/end_crystal.png");
@@ -72,7 +71,7 @@ public class EndCrystalSpecialRenderer implements SpecialModelRenderer<EndCrysta
 
         @Override
         public EndCrystalSpecialRenderer bake(SpecialModelRenderer.BakingContext context) {
-            return new EndCrystalSpecialRenderer(new EndCrystalModel(context.entityModelSet().bakeLayer(END_CRYSTAL)));
+            return new EndCrystalSpecialRenderer(new EndCrystalModel(context.entityModelSet().bakeLayer(ModelLayers.END_CRYSTAL)));
         }
 
         @Override
